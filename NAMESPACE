@@ -3,5 +3,6 @@
 export(create_research_project)
 export(use_cmor_readme)
 export(use_project_directory)
+export(use_targets_template)
 import(cli)
 importFrom(lifecycle,deprecated)

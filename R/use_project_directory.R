@@ -19,15 +19,16 @@
 use_project_directory <- function(
   git = TRUE,
   raw_data_in_git = TRUE,
-  renv = TRUE,
+  renv = FALSE,
   data_in_git = FALSE,
-  output_in_git = FALSE
+  output_in_git = FALSE,
+  packages = character()
 ) {
   # Create directory structure
   add_directories()
 
   # Add template
-  add_templates(renv = renv)
+  add_templates(renv = renv, packages = packages)
 
   # Populate .gitignore
   if (git) {
@@ -73,8 +74,9 @@ add_directories <- function() {
 
 # Add template files
 ## This adds template files to the appropriate directories.
-add_templates <- function(renv = TRUE) {
+add_templates <- function(renv, packages) {
   # Skeleton targets workflow files
+  use_targets_template(list(packages = deparse1(packages)))
   file.copy(
     system.file("templates", "targets", package = "projectsetup", mustWork = TRUE),
     fs::path_wd("_targets.R")
@@ -133,16 +135,21 @@ add_templates <- function(renv = TRUE) {
     system.file("templates", "reference.docx", package = "projectsetup", mustWork = TRUE),
     fs::path_wd("output", "_templates")
   )
-  ## References file
+  ## References files
   file.copy(
-    system.file("templates", "references.bib", package = "projectsetup", mustWork = TRUE),
+    system.file(
+      "templates",
+      c("references.bib", "references.yaml"),
+      package = "projectsetup",
+      mustWork = TRUE
+    ),
     fs::path_wd("output")
   )
 
   # Placeholder files in output and data folders (so they are added to Git repo)
   file.copy(
     system.file("templates", "R", package = "projectsetup", mustWork = TRUE),
-    fs::path_wd("R", "R.R")
+    fs::path_wd("R", "_R.R")
   )
   file.copy(
     system.file("templates", "output", package = "projectsetup", mustWork = TRUE),

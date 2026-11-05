@@ -7,9 +7,10 @@
 use_project_directory(
   git = TRUE,
   raw_data_in_git = TRUE,
-  renv = TRUE,
+  renv = FALSE,
   data_in_git = FALSE,
-  output_in_git = FALSE
+  output_in_git = FALSE,
+  packages = character()
 )
 }
 \arguments{
