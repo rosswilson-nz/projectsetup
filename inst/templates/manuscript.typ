@@ -21,8 +21,6 @@
 )
 
 // #let r = json("values.json")
-// #let fig = json("fig.json")
-// #let tbl = json("tbl.json")
 
 = Introduction <introduction>
 

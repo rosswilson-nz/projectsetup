@@ -14,6 +14,7 @@
   lang: "en",
   region: "NZ",
   font: (
+    "Charis SIL",
     "Charis",
     "Charter",
     "Century Schoolbook", // system fallback

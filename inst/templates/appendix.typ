@@ -2,9 +2,7 @@
 #import "_templates/article.typ": figure_with_footnote
 #show: appendix
 
-#let r = json("appendix-inputs.json")
-#let fig = json("fig.json")
-#let tbl = json("tbl.json")
+// #let r = json("appendix-inputs.json")
 
 = Appendix Title
 

@@ -22,6 +22,38 @@ source("_config.R")
 # Load functions
 tar_source()
 
+##########################
+### Fonts and graphics ###
+##########################
+
+if (rlang::is_installed("systemfonts")) {
+  suppressMessages(systemfonts::require_font("Charis SIL"))
+  suppressMessages(systemfonts::require_font("Source Sans 3"))
+}
+
+tinyplot::tinytheme(
+  "clean2",
+  family = "Source Sans 3",
+  palette.qualitative = function(n) {
+    if (n == 0) {
+      character()
+    } else if (n == 1) {
+      "#060d87"
+    } else if (n == 2) {
+      c("#060d87", "#f4b142")
+    } else {
+      qualpalr::qualpal(
+        n = n,
+        list(h = c(0, 360), s = c(0.5, 1), l = c(0.3, 0.8)),
+        bg = "#fbf9ed",
+        extend = c("#060d87", "#f4b142")
+      )$hex
+    }
+  },
+  palette.discrete = c("#060d87", "#f4b142"),
+  register = "cmor"
+)
+
 ##########################################################
 ### For parallel (or distributed) computing (optional) ###
 ##########################################################
