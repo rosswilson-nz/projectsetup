@@ -85,11 +85,20 @@ create_research_project <- function(
     cli_alert_success("{.strong renv} initialised")
   } else if (rig) {
     cli_alert_success("Initialising {.strong rig} in new project")
-    utils::capture.output(system2("rig", c("proj", "init")))
-    utils::capture.output(system2(
-      "rig",
-      c("proj", "add", "targets", "tarchetypes", "rosswilson-nz/pipelinetools", packages)
-    ))
+    rig_init <- processx::run("rig", c("proj", "init"), error_on_status = FALSE)
+    if (rig_init$status != 0) {
+      cli_alert_warning("Could not initialise rig project")
+    } else {
+      rig_packages <- processx::run(
+        "rig",
+        c("proj", "add", "targets", "tarchetypes", "rosswilson-nz/pipelinetools",
+        "tinyplot", "qualpalr", packages),
+        error_on_status = FALSE
+      )
+      if (rig_packages$status != 0) {
+        cli_alert_warning("Error installing project packages with rig")
+      }
+    }
   }
   if (git) {
     use_git()
