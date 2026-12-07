@@ -50,7 +50,7 @@ tinyplot::tinytheme(
       )$hex
     }
   },
-  palette.discrete = c("#060d87", "#f4b142"),
+  palette.sequential = c("#060d87", "#f4b142"),
   register = "cmor"
 )
 
