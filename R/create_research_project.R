@@ -32,9 +32,11 @@ create_research_project <- function(
   github = TRUE,
   private = TRUE,
   organisation = NULL,
-  renv = TRUE,
+  renv = FALSE,
+  rig = TRUE,
   rstudio = rstudioapi::isAvailable(),
   open = rlang::is_interactive(),
+  packages = "fastverse",
   overwrite = FALSE
 ) {
   if (dir.exists(path) && !overwrite) {
@@ -44,9 +46,27 @@ create_research_project <- function(
       i = "Otherwise, please specify a new directory to create for this project"
     ))
   }
+  if (renv && rig) {
+    cli::cli_abort(c(
+      x = "Both {.arg renv} and {.arg rig} are {.code TRUE}",
+      i = "Only one of these package management systems can be used in a given project"
+    ))
+  }
+  if (rig && system2("which", "rig") != 0) {
+    cli::cli_abort(c(
+      x = "{.strong rig} not found on the system path",
+      i = "See {.url https://rig.r-lib.org/} for installation instructions",
+      i = "Or use {.strong renv} (set {.code renv = TRUE, rig = FALSE}) for package management in this project"
+    ))
+  }
   path <- usethis::create_project(path, rstudio = rstudio, open = FALSE)
   usethis::local_project(path)
-  use_project_directory(git = git, raw_data_in_git = raw_data_in_git, renv = renv)
+  use_project_directory(
+    git = git,
+    raw_data_in_git = raw_data_in_git,
+    renv = renv,
+    packages = packages
+  )
   if (renv) {
     targets::tar_renv()
     cli_alert_success("Initialising {.strong renv} in new project")
@@ -63,6 +83,13 @@ create_research_project <- function(
       append = TRUE
     )
     cli_alert_success("{.strong renv} initialised")
+  } else if (rig) {
+    cli_alert_success("Initialising {.strong rig} in new project")
+    utils::capture.output(system2("rig", c("proj", "init")))
+    utils::capture.output(system2(
+      "rig",
+      c("proj", "add", "targets", "tarchetypes", "rosswilson-nz/pipelinetools", packages)
+    ))
   }
   if (git) {
     use_git()

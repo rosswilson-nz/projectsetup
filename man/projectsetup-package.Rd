@@ -19,5 +19,10 @@ Useful links:
 \author{
 \strong{Maintainer}: Ross Wilson \email{ross.wilson@otago.ac.nz}
 
+Authors:
+\itemize{
+  \item Ross Wilson \email{ross.wilson@otago.ac.nz}
+}
+
 }
 \keyword{internal}

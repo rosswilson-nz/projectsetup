@@ -11,9 +11,12 @@ create_research_project(
   github = TRUE,
   private = TRUE,
   organisation = NULL,
-  renv = TRUE,
+  renv = FALSE,
+  rig = TRUE,
   rstudio = rstudioapi::isAvailable(),
-  open = rlang::is_interactive()
+  open = rlang::is_interactive(),
+  packages = "fastverse",
+  overwrite = FALSE
 )
 }
 \arguments{

@@ -8,7 +8,7 @@ library(pipelinetools)
 
 # Set options
 tar_option_set(
-  packages = c("fastverse"), # add other required packages in here
+  packages = {{{ packages }}},
   format = "qs",
   error = "trim",
   memory = "transient",
