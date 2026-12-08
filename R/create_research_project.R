@@ -17,12 +17,18 @@
 #' @param organisation (Optional) Passed to `usethis::use_github()` to
 #'     create the repo under this organisation instead of the login associated
 #'     with the discovered GitHub token.
-#' @param renv Logical. If `TRUE` (the default), renv will be initialised in the
-#'     new project.
+#' @param renv Logical. If `TRUE`, renv will be initialised in the
+#'     new project. Only one of `renv` or `rig` can be `TRUE`.
+#' @param rig Logical. If `TRUE` (the default), `rig proj init` will be called
+#'     in the new project.
 #' @param rstudio If `TRUE`, makes the new project into an RStudio
 #'     Project.
 #' @param open If `TRUE`, activates the new project in a new RStudio
 #'     session.
+#' @param packages Character vector of packages to set as default in targets
+#'     pipeline.
+#' @param overwrite Logical. Whether to overwrite an existing project folder.
+#'     Default is `FALSE`.
 #'
 #' @export
 create_research_project <- function(
@@ -36,7 +42,7 @@ create_research_project <- function(
   rig = TRUE,
   rstudio = rstudioapi::isAvailable(),
   open = rlang::is_interactive(),
-  packages = "fastverse",
+  packages = c("fastverse", "stringx", "tinyplot"),
   overwrite = FALSE
 ) {
   if (dir.exists(path) && !overwrite) {
@@ -89,12 +95,11 @@ create_research_project <- function(
     if (rig_init$status != 0) {
       cli_alert_warning("Could not initialise rig project")
     } else {
-      rig_packages <- processx::run(
-        "rig",
-        c("proj", "add", "targets", "tarchetypes", "rosswilson-nz/pipelinetools",
-        "tinyplot", "qualpalr", packages),
-        error_on_status = FALSE
-      )
+      pkg_list <- unique(c(
+        "targets", "tarchetypes", "rosswilson-nz/pipelinetools", "systemfonts",
+        "tinyplot", "qualpalr", packages
+      ))
+      rig_packages <- processx::run("rig", c("proj", "add", pkg_list), error_on_status = FALSE)
       if (rig_packages$status != 0) {
         cli_alert_warning("Error installing project packages with rig")
       }
